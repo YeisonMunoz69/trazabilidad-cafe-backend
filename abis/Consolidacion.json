@@ -1,0 +1,231 @@
+[
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "idLote",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "consolidacionHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "ConsolidacionRegistrada",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "name": "consolidaciones",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "idLote",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "cantidadTotal",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "documentosDigitales",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "calidad",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "precioFijado",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "previousStageHash",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fechaConsolidacion",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "consolidacionHash",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "idLotesConsolidados",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLote",
+        "type": "string"
+      }
+    ],
+    "name": "obtenerDatosConsolidacion",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "idLote",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "cantidadTotal",
+            "type": "uint256"
+          },
+          {
+            "internalType": "string",
+            "name": "documentosDigitales",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "calidad",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "precioFijado",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "previousStageHash",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256",
+            "name": "fechaConsolidacion",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "consolidacionHash",
+            "type": "bytes32"
+          }
+        ],
+        "internalType": "struct Consolidacion.DatosConsolidacion",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLote",
+        "type": "string"
+      }
+    ],
+    "name": "obtenerHashConsolidacion",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLote",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_cantidadTotal",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "_documentosDigitales",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "_calidad",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_precioFijado",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "_previousStageHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "registrarConsolidacion",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalLotesConsolidados",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

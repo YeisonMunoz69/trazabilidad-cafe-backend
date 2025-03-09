@@ -1,0 +1,250 @@
+[
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "idProducto",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "idLoteOriginal",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "distribucionHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "ProductoCreado",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLoteOriginal",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_cantidadTotal",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_cantidadProductos",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "_previousStageHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "distribuirLote",
+    "outputs": [
+      {
+        "internalType": "string[]",
+        "name": "",
+        "type": "string[]"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idProducto",
+        "type": "string"
+      }
+    ],
+    "name": "obtenerDatosProducto",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "idProducto",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "idLoteOriginal",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "pesoProducto",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "previousStageHash",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256",
+            "name": "fechaDistribucion",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "distribucionHash",
+            "type": "bytes32"
+          }
+        ],
+        "internalType": "struct Distribucion.ProductoUnico",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idProducto",
+        "type": "string"
+      }
+    ],
+    "name": "obtenerHashDistribucion",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLote",
+        "type": "string"
+      }
+    ],
+    "name": "obtenerProductosDelLote",
+    "outputs": [
+      {
+        "internalType": "string[]",
+        "name": "",
+        "type": "string[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "name": "productos",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "idProducto",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "idLoteOriginal",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "pesoProducto",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "previousStageHash",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fechaDistribucion",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "distribucionHash",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "productosDelLote",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "todosLosProductos",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalProductosDistribuidos",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

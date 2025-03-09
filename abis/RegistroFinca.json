@@ -1,0 +1,269 @@
+[
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "idLote",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "loteHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "RegistroCreado",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "idLotes",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "name": "lotes",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "idLote",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "nombreProductor",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "ubicacionFinca",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "coordenadasGPS",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "altitud",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "variedadCafe",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fechaCosecha",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "resultadosCata",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "nivelHumedad",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fechaRegistro",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "loteHash",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLote",
+        "type": "string"
+      }
+    ],
+    "name": "obtenerDatosLote",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLote",
+        "type": "string"
+      }
+    ],
+    "name": "obtenerHashLote",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLote",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "_nombreProductor",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "_ubicacionFinca",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "_coordenadasGPS",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_altitud",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "_variedadCafe",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_fechaCosecha",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "_resultadosCata",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_nivelHumedad",
+        "type": "uint256"
+      }
+    ],
+    "name": "registrarLote",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalLotesRegistrados",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

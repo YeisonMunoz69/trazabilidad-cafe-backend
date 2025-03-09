@@ -1,0 +1,251 @@
+[
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "idProducto",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "address",
+        "name": "comprador",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "ventaHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "VentaRegistrada",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idProducto",
+        "type": "string"
+      }
+    ],
+    "name": "esProductoVendido",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idProducto",
+        "type": "string"
+      }
+    ],
+    "name": "obtenerDatosVenta",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "idProducto",
+            "type": "string"
+          },
+          {
+            "internalType": "address",
+            "name": "comprador",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "precioVenta",
+            "type": "uint256"
+          },
+          {
+            "internalType": "string",
+            "name": "ubicacionVenta",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "metodoPago",
+            "type": "string"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "previousStageHash",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256",
+            "name": "fechaVenta",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "ventaHash",
+            "type": "bytes32"
+          }
+        ],
+        "internalType": "struct Venta.DatosVenta",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idProducto",
+        "type": "string"
+      }
+    ],
+    "name": "obtenerHashVenta",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "productosVendidos",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idProducto",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "_ubicacionVenta",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "_metodoPago",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_precioVenta",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "_previousStageHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "registrarVenta",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalProductosVendidos",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "name": "ventas",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "idProducto",
+        "type": "string"
+      },
+      {
+        "internalType": "address",
+        "name": "comprador",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "precioVenta",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "ubicacionVenta",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "metodoPago",
+        "type": "string"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "previousStageHash",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fechaVenta",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "ventaHash",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

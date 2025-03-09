@@ -1,0 +1,261 @@
+[
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "idLote",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "despachoHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "DespachoRegistrado",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "name": "despachos",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "idLote",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "numeroDocumento",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fechaDespacho",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "paisDestino",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "rutaLogistica",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "transportista",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "tiempoEstimadoArribo",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "previousStageHash",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fechaRegistroDespacho",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "despachoHash",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "idLotesDespachados",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLote",
+        "type": "string"
+      }
+    ],
+    "name": "obtenerDatosDespacho",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "idLote",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "numeroDocumento",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "fechaDespacho",
+            "type": "uint256"
+          },
+          {
+            "internalType": "string",
+            "name": "paisDestino",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "rutaLogistica",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "transportista",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "tiempoEstimadoArribo",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "previousStageHash",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256",
+            "name": "fechaRegistroDespacho",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "despachoHash",
+            "type": "bytes32"
+          }
+        ],
+        "internalType": "struct Despacho.DatosDespacho",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLote",
+        "type": "string"
+      }
+    ],
+    "name": "obtenerHashDespacho",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLote",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "_numeroDocumento",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_fechaDespacho",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "_paisDestino",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "_rutaLogistica",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "_transportista",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_tiempoEstimadoArribo",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "_previousStageHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "registrarDespacho",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalLotesDespachados",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

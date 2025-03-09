@@ -1,0 +1,261 @@
+[
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "idLote",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "procesamientoHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "ProcesamientoRegistrado",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "idLotesProcesados",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLote",
+        "type": "string"
+      }
+    ],
+    "name": "obtenerDatosProcesamiento",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "idLote",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "tipoBeneficio",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "duracionFermentacion",
+            "type": "uint256"
+          },
+          {
+            "internalType": "string",
+            "name": "condicionesSecado",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "temperaturaTostado",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "duracionTostado",
+            "type": "uint256"
+          },
+          {
+            "internalType": "string",
+            "name": "certificaciones",
+            "type": "string"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "previousStageHash",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256",
+            "name": "fechaProcesamiento",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "procesamientoHash",
+            "type": "bytes32"
+          }
+        ],
+        "internalType": "struct Procesamiento.DatosProcesamiento",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLote",
+        "type": "string"
+      }
+    ],
+    "name": "obtenerHashProcesamiento",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "name": "procesamientos",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "idLote",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "tipoBeneficio",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "duracionFermentacion",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "condicionesSecado",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "temperaturaTostado",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "duracionTostado",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "certificaciones",
+        "type": "string"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "previousStageHash",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fechaProcesamiento",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "procesamientoHash",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLote",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "_tipoBeneficio",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_duracionFermentacion",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "_condicionesSecado",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_temperaturaTostado",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_duracionTostado",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "_certificaciones",
+        "type": "string"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "_previousStageHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "registrarProcesamiento",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalLotesProcesados",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]
