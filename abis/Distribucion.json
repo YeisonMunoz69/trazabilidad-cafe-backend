@@ -33,6 +33,40 @@
       },
       {
         "internalType": "uint256",
+        "name": "_pesoProducto",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "_previousStageHash",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_indice",
+        "type": "uint256"
+      }
+    ],
+    "name": "crearProducto",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "_idLoteOriginal",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
         "name": "_cantidadTotal",
         "type": "uint256"
       },
@@ -47,12 +81,12 @@
         "type": "bytes32"
       }
     ],
-    "name": "distribuirLote",
+    "name": "iniciarDistribucion",
     "outputs": [
       {
-        "internalType": "string[]",
+        "internalType": "bool",
         "name": "",
-        "type": "string[]"
+        "type": "bool"
       }
     ],
     "stateMutability": "nonpayable",

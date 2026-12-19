@@ -27,7 +27,11 @@ export class BlockchainService implements OnModuleInit {
     const rpcUrl = this.configService.get<string>('BLOCKCHAIN_RPC_URL');
     const privateKey = this.configService.get<string>('BLOCKCHAIN_PRIVATE_KEY');
 
-    this.provider = new ethers.JsonRpcProvider(rpcUrl);
+    // Ganache puede minar dos operaciones consecutivas dentro de la ventana
+    // de caché de ethers. Consultar el nonce actualizado en cada envío.
+    this.provider = new ethers.JsonRpcProvider(rpcUrl, undefined, {
+      cacheTimeout: -1,
+    });
     this.wallet = new ethers.Wallet(privateKey, this.provider);
 
     console.log(
@@ -177,7 +181,7 @@ export class BlockchainService implements OnModuleInit {
         nivelHumedad,
       );
 
-      const receipt = await tx.wait();
+      await tx.wait();
       return {
         success: true,
         txHash: tx.hash,
@@ -242,7 +246,7 @@ export class BlockchainService implements OnModuleInit {
         previousStageHash,
       );
 
-      const receipt = await tx.wait();
+      await tx.wait();
       return {
         success: true,
         txHash: tx.hash,
@@ -289,7 +293,7 @@ export class BlockchainService implements OnModuleInit {
         previousStageHash,
       );
 
-      const receipt = await tx.wait();
+      await tx.wait();
       return {
         success: true,
         txHash: tx.hash,
@@ -340,7 +344,7 @@ export class BlockchainService implements OnModuleInit {
         previousStageHash,
       );
 
-      const receipt = await tx.wait();
+      await tx.wait();
       return {
         success: true,
         txHash: tx.hash,
@@ -356,6 +360,13 @@ export class BlockchainService implements OnModuleInit {
   }
 
   // MÉTODOS PARA DISTRIBUCIÓN
+  private async validarDespacho(idLote: string, previousStageHash: string) {
+    const hash = await this.despacho.obtenerHashDespacho(idLote);
+    if (hash !== previousStageHash) {
+      throw new Error('El hash no corresponde al despacho de este lote.');
+    }
+  }
+
   async iniciarDistribucion(
     idLote: string,
     cantidadTotal: number,
@@ -363,47 +374,48 @@ export class BlockchainService implements OnModuleInit {
     previousStageHash: string,
   ) {
     try {
-      // Verificar que el hash previo coincide con el almacenado en Despacho
-      const hashReal = await this.despacho.obtenerHashDespacho(idLote);
-
-      if (hashReal !== previousStageHash) {
-        return {
-          success: false,
-          error:
-            'Hash inválido: La información del despacho puede haber sido alterada',
-        };
+      if (
+        !Number.isSafeInteger(cantidadProductos) ||
+        !Number.isSafeInteger(cantidadTotal) ||
+        cantidadProductos < 1 ||
+        cantidadTotal < cantidadProductos
+      ) {
+        throw new Error('Cada producto debe pesar al menos un gramo.');
       }
-
-      // Llamar a la nueva función que sólo crea el primer producto
+      await this.validarDespacho(idLote, previousStageHash);
       const tx = await this.distribucion.iniciarDistribucion(
         idLote,
         cantidadTotal,
         cantidadProductos,
         previousStageHash,
-        { gasLimit: 5000000 },
       );
+      await tx.wait();
 
-      const receipt = await tx.wait();
+      // El contrato crea solo la primera unidad al iniciar la distribución.
       const idsProductos =
         await this.distribucion.obtenerProductosDelLote(idLote);
-
+      const primero = await this.distribucion.obtenerDatosProducto(
+        idsProductos[0],
+      );
       return {
         success: true,
         txHash: tx.hash,
         idsProductos,
+        productos: [
+          {
+            id: primero.idProducto,
+            peso: primero.pesoProducto.toString(),
+            hash: primero.distribucionHash,
+          },
+        ],
         mensaje:
-          'Iniciado el proceso de distribución. Crear más productos individualmente.',
+          'Se creó el primer producto. Las demás unidades se registran por separado.',
       };
     } catch (error) {
-      console.error('Error al iniciar distribución:', error);
-      return {
-        success: false,
-        error: error.message,
-      };
+      return { success: false, error: error.message };
     }
   }
 
-  // Añadir un nuevo método para crear productos adicionales
   async crearProducto(
     idLote: string,
     pesoProducto: number,
@@ -411,38 +423,45 @@ export class BlockchainService implements OnModuleInit {
     indice: number,
   ) {
     try {
+      if (
+        !Number.isSafeInteger(pesoProducto) ||
+        !Number.isSafeInteger(indice) ||
+        pesoProducto < 1 ||
+        indice < 2
+      ) {
+        throw new Error(
+          'Usa un peso positivo en gramos y un índice a partir de 2.',
+        );
+      }
+      await this.validarDespacho(idLote, previousStageHash);
+      const productos = await this.distribucion.obtenerProductosDelLote(idLote);
+      if (productos.length === 0) {
+        throw new Error('Primero inicia la distribución del lote.');
+      }
       const tx = await this.distribucion.crearProducto(
         idLote,
         pesoProducto,
         previousStageHash,
         indice,
-        { gasLimit: 3000000 },
       );
-
       const receipt = await tx.wait();
-
-      // Extraer el ID del producto creado del evento
-      let idProducto = '';
-      for (const event of receipt.events || []) {
-        if (event.event === 'ProductoCreado') {
-          idProducto = event.args[0];
-          break;
-        }
+      const evento = receipt.logs.find(
+        (log: ethers.EventLog | ethers.Log) =>
+          log instanceof ethers.EventLog && log.eventName === 'ProductoCreado',
+      );
+      if (!evento) {
+        throw new Error('La transacción no informó el producto creado.');
       }
-
       return {
         success: true,
         txHash: tx.hash,
-        idProducto,
+        idProducto: evento.args.idProducto,
       };
     } catch (error) {
-      console.error('Error al crear producto:', error);
-      return {
-        success: false,
-        error: error.message,
-      };
+      return { success: false, error: error.message };
     }
   }
+
   async obtenerProductosDelLote(idLote: string) {
     try {
       const productos =
@@ -498,7 +517,7 @@ export class BlockchainService implements OnModuleInit {
         previousStageHash,
       );
 
-      const receipt = await tx.wait();
+      await tx.wait();
       return {
         success: true,
         txHash: tx.hash,
@@ -643,8 +662,7 @@ export class BlockchainService implements OnModuleInit {
         };
       }
 
-      // Verificar la cadena completa de hashes
-      const hashDistribucion = datosProducto.distribucionHash;
+      // La comprobación enlaza el producto con su despacho.
       const hashDespacho = datosProducto.previousStageHash;
 
       // Obtener hash de despacho desde el contrato
